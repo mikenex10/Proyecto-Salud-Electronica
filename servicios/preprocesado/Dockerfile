@@ -8,7 +8,7 @@ COPY servicios/preprocesado/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY comun/ comun/
-COPY servicios/preprocesado/app.py .
+COPY servicios/preprocesado/*.py ./
 
 ENV PYTHONPATH=/app ALMACEN_DIR=/almacen
 EXPOSE 8000

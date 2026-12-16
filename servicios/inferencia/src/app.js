@@ -4,10 +4,14 @@ const openapi = require("./docs/openapi");
 const predictionRoutes = require("./routes/prediction.routes");
 
 const app = express();
+
+// Middleware para interpretar peticiones JSON
 app.use(express.json());
+
+// Registrar rutas
 app.use("/", predictionRoutes);
 
-// Swagger
+// Documentación de la API (Swagger)
 app.get("/openapi.json", (req, res) => res.json(openapi));
 app.use("/docs", swaggerUi.serve, swaggerUi.setup(openapi));
 

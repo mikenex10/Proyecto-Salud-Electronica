@@ -3,6 +3,14 @@ const app = require("./src/app");
 
 const PORT = process.env.PORT || 8000;
 
-app.listen(PORT, () => {
-    console.log(`Web en http://localhost:${PORT}`);
+async function iniciar() {
+    // Arrancar servidor HTTP
+    app.listen(PORT, () => {
+        console.log(`Web en http://localhost:${PORT}`);
+    });
+}
+
+iniciar().catch((error) => {
+    console.error("Error al iniciar el servidor:", error);
+    process.exit(1);
 });

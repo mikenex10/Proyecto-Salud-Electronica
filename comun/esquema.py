@@ -104,6 +104,12 @@ def variable_original(columna: str) -> str:
 
 
 # Decodificación de los datos en bruto (no depende del entrenamiento)
+# Columnas del fichero del CDC que se usan para construir las 33 variables
+COLUMNAS_CDC = ["_AGE80", "_SEX", "_RACE", "MARITAL", "EDUCA", "RENTHOM1", "EMPLOY1", "INCOME3", "_BMI5", "SLEPTIM1",
+                "_DRNKWK3", "_FRUTSU1", "_VEGESU1", "_TOTINDA", "_RFBING6", "_SMOKER3", "ECIGNOW3", "PRIMINS2",
+                "PERSDOC3", "MEDCOST1", "CHECKUP1", "BPHIGH6", "DIABETE4", "TOLDHI3", "CVDINFR4", "CVDCRHD4",
+                "CVDSTRK3", "ASTHMA3", "CHCCOPD3", "ADDEPEV3", "CHCKDNY2", "HAVARTH4", "DIFFWALK"]
+
 def _na(s, codigos):
     s = pd.to_numeric(s, errors="coerce")
     return s.where(~s.isin(codigos))

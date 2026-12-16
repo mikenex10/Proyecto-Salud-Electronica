@@ -11,7 +11,7 @@ COPY servicios/entrenamiento/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY comun/ comun/
-COPY servicios/entrenamiento/app.py .
+COPY servicios/entrenamiento/*.py ./
 
 ENV PYTHONPATH=/app ALMACEN_DIR=/almacen
 EXPOSE 8000

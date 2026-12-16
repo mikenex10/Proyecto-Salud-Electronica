@@ -11,12 +11,15 @@ const RUTA_METADATOS = path.join(MODELO_DIR, "metadatos.json");
 let metadatos = null;
 let sesiones = {};      // nombre del modelo -> sesión de ONNX Runtime
 
+// Crear un error con su código HTTP
+
 function error(mensaje, status) {
     const e = new Error(mensaje);
     e.status = status;
     return e;
 }
 
+// Cargar los modelos ONNX guardados en la carpeta local
 async function cargarModelos() {
     if (!fs.existsSync(RUTA_METADATOS)) return false;
     const meta = JSON.parse(fs.readFileSync(RUTA_METADATOS, "utf8"));
@@ -30,6 +33,7 @@ async function cargarModelos() {
     return true;
 }
 
+// Descargar un fichero de otro microservicio y guardarlo
 async function descargar(url, destino) {
     const r = await fetch(url);
     if (!r.ok) {
@@ -41,6 +45,7 @@ async function descargar(url, destino) {
     return datos.length;
 }
 
+// Importar los modelos que exporta el servicio de Entrenamiento
 async function importarModelos() {
     fs.mkdirSync(MODELO_DIR, { recursive: true });
     const r = await fetch(`${URL_ENTRENAMIENTO}/modelo/metadatos`);
@@ -58,6 +63,7 @@ async function importarModelos() {
     return { importado: true, version_modelo: meta.version, elegido: meta.elegido, mb: +(bytes / 1e6).toFixed(1) };
 }
 
+// Estado del modelo cargado
 function estado() {
     return {
         modelo_listo: metadatos !== null,
@@ -67,29 +73,35 @@ function estado() {
     };
 }
 
+// Comprobar que ya hay un modelo cargado
 function exigirModelo() {
     if (!metadatos) throw error("Todavía no hay modelo: ejecuta POST /modelo/importar.", 503);
 }
 
+// Obtener el orden de las columnas que espera el modelo
 function getFeatures() {
     exigirModelo();
     return metadatos.columnas;
 }
 
-// features: los 58 valores que devuelve el preprocesado, en el orden de metadatos.columnas
+// Realizar predicción (features: los 58 valores que devuelve el preprocesado)
 async function predict(features, nombreModelo) {
     exigirModelo();
 
+    // Validar entrada
     const n = metadatos.columnas.length;
     if (!Array.isArray(features) || features.length !== n ||
         !features.every((v) => typeof v === "number" && Number.isFinite(v))) {
         throw error(`Se esperan ${n} valores numéricos, en el orden de GET /features`, 400);
     }
+
+    // Elegir el modelo (por defecto, el elegido en el entrenamiento)
     const nombre = nombreModelo || metadatos.elegido;
     if (!sesiones[nombre]) {
         throw error(`Modelo desconocido: ${nombre}. Disponibles: ${Object.keys(sesiones).join(", ")}`, 400);
     }
 
+    // Construir tensor de entrada y ejecutar inferencia
     const tensor = new ort.Tensor("float32", Float32Array.from(features), [1, n]);
     const resultado = await sesiones[nombre].run({ features: tensor });
     const P = Array.from(resultado.probabilities.data);
@@ -99,6 +111,7 @@ async function predict(features, nombreModelo) {
     const puntuacion = regla === "priors" ? P.map((p, i) => p / metadatos.priors[i]) : P;
     const clase = puntuacion.indexOf(Math.max(...puntuacion));
 
+    // Devolver la clase y las probabilidades
     const probabilidades = {};
     P.forEach((p, i) => { probabilidades[metadatos.clases[String(i)]] = +p.toFixed(4); });
     return {
