@@ -1,0 +1,167 @@
+# Salud autopercibida (BRFSS 2025) - arquitectura de microservicios
+#
+#   docker compose up --build -d      construir y arrancar todo
+#   docker compose ps                 ver el estado (healthy / unhealthy de cada servicio)
+#   docker compose logs -f orquestador
+#   docker compose down               parar
+#
+# Cada microservicio tiene su propio almacenamiento (./volumenes/<servicio>): no comparten carpetas,
+# todo lo que pasa de uno a otro viaja por HTTP dentro de la red de Docker, usando el nombre del
+# contenedor como dominio (http://entrenamiento:8000, http://mongodb:27017, ...).
+#
+# Healthchecks: Docker llama cada 15 s a /salud de cada servicio (a MongoDB le hace un ping).
+# El orquestador solo arranca cuando todos están sanos, y la web cuando lo está el orquestador.
+#
+# Puertos en el ordenador: 8000-8005 y 27018. Se pueden cambiar con un fichero .env
+# (PORT_WEB=..., PORT_ORQUESTADOR=..., etc.).
+
+services:
+
+  web:
+    build:
+      context: ./servicios/web
+    container_name: web
+    environment:
+      - PORT=8000
+      - URL_ORQUESTADOR=http://orquestador:8000
+    ports:
+      - "${PORT_WEB:-8000}:8000"
+    depends_on:
+      orquestador:
+        condition: service_healthy     # la web no arranca hasta que el orquestador responde
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8000/salud').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+
+  orquestador:
+    build:
+      context: ./servicios/orquestador
+    container_name: orquestador
+    environment:
+      - PORT=8000
+      - URL_PREPROCESADO=http://preprocesado:8000
+      - URL_ENTRENAMIENTO=http://entrenamiento:8000
+      - URL_INFERENCIA=http://inferencia:8000
+      - URL_EXPLICABILIDAD=http://explicabilidad:8000
+      - MONGO_URI=mongodb://mongodb:27017/prediccion
+    ports:
+      - "${PORT_ORQUESTADOR:-8001}:8000"
+    depends_on:                          # espera a que cada servicio responda en /salud
+      preprocesado:
+        condition: service_healthy
+      entrenamiento:
+        condition: service_healthy
+      inferencia:
+        condition: service_healthy
+      explicabilidad:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8000/salud').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+
+  preprocesado:
+    build:
+      context: .
+      dockerfile: servicios/preprocesado/Dockerfile
+    container_name: preprocesado
+    environment:
+      - DATOS_DIR=/datos
+    volumes:
+      - ./datos:/datos:ro                          # datos en bruto del CDC (solo lectura)
+      - ./volumenes/preprocesado:/almacen          # preprocesador ajustado y datos preparados
+    ports:
+      - "${PORT_PREPROCESADO:-8002}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/salud', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+
+  entrenamiento:
+    build:
+      context: .
+      dockerfile: servicios/entrenamiento/Dockerfile
+    container_name: entrenamiento
+    environment:
+      - URL_PREPROCESADO=http://preprocesado:8000
+    volumes:
+      - ./volumenes/entrenamiento:/almacen         # modelos (.joblib y .onnx), métricas
+    ports:
+      - "${PORT_ENTRENAMIENTO:-8003}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/salud', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+
+  inferencia:
+    build:
+      context: ./servicios/inferencia
+    container_name: inferencia
+    environment:
+      - PORT=8000
+      - URL_ENTRENAMIENTO=http://entrenamiento:8000
+      - MODELO_DIR=/app/modelo
+    volumes:
+      - ./volumenes/inferencia:/app/modelo         # copia del modelo ONNX importado de Entrenamiento
+    ports:
+      - "${PORT_INFERENCIA:-8004}:8000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8000/salud').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+
+  explicabilidad:
+    build:
+      context: .
+      dockerfile: servicios/explicabilidad/Dockerfile
+    container_name: explicabilidad
+    environment:
+      - URL_PREPROCESADO=http://preprocesado:8000
+      - URL_ENTRENAMIENTO=http://entrenamiento:8000
+    volumes:
+      - ./volumenes/explicabilidad:/almacen        # copia del modelo y explicación global SHAP
+    ports:
+      - "${PORT_EXPLICABILIDAD:-8005}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/salud', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+
+  mongodb:
+    image: mongo:8.0
+    container_name: mongodb
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    ports:
+      - "127.0.0.1:${PORT_MONGO:-27018}:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  mongo-data:

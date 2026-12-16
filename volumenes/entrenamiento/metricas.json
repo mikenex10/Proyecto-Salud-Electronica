@@ -1,0 +1,191 @@
+{
+  "modelos": {
+    "Baseline trivial": {
+      "test": {
+        "accuracy": 0.4601416123537775,
+        "balanced_accuracy": 0.3333333333333333,
+        "f1_macro": 0.21008994765104552,
+        "roc_auc_ovr_macro": 0.5,
+        "error_extremo": 0.1997775869592759,
+        "por_clase": {
+          "Alta": {
+            "precision": 0.4601416123537775,
+            "recall": 1.0,
+            "f1": 0.6302698429531366
+          },
+          "Media": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Baja": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "matriz_confusion": [
+          [
+            32688,
+            0,
+            0
+          ],
+          [
+            24159,
+            0,
+            0
+          ],
+          [
+            14192,
+            0,
+            0
+          ]
+        ],
+        "regla": "argmax"
+      }
+    },
+    "Regresión logística": {
+      "regla": "priors",
+      "f1_macro_validacion": {
+        "argmax": 0.5512223933952941,
+        "priors": 0.5632275530507881
+      },
+      "test": {
+        "accuracy": 0.5813144892242289,
+        "balanced_accuracy": 0.5747303487939698,
+        "f1_macro": 0.5609499403117414,
+        "roc_auc_ovr_macro": 0.7582601103364902,
+        "error_extremo": 0.0558847956756148,
+        "por_clase": {
+          "Alta": {
+            "precision": 0.6779977260138188,
+            "recall": 0.711453744493392,
+            "f1": 0.6943229485437907
+          },
+          "Media": {
+            "precision": 0.458384900990099,
+            "recall": 0.36793741462808893,
+            "f1": 0.40821106289178205
+          },
+          "Baja": {
+            "precision": 0.5275567854260348,
+            "recall": 0.6447998872604284,
+            "f1": 0.5803158094996512
+          }
+        },
+        "matriz_confusion": [
+          [
+            23256,
+            7116,
+            2316
+          ],
+          [
+            9391,
+            8889,
+            5879
+          ],
+          [
+            1654,
+            3387,
+            9151
+          ]
+        ],
+        "regla": "priors"
+      }
+    },
+    "LightGBM": {
+      "regla": "argmax",
+      "f1_macro_validacion": {
+        "argmax": 0.5724132264792913,
+        "priors": 0.571417405071856
+      },
+      "arboles": 248,
+      "test": {
+        "accuracy": 0.5983473866467715,
+        "balanced_accuracy": 0.5670914685693788,
+        "f1_macro": 0.5723344446623723,
+        "roc_auc_ovr_macro": 0.7668768528599617,
+        "error_extremo": 0.043215698419178196,
+        "por_clase": {
+          "Alta": {
+            "precision": 0.6621274139378673,
+            "recall": 0.7719958394517866,
+            "f1": 0.7128531073446328
+          },
+          "Media": {
+            "precision": 0.46909366704588545,
+            "recall": 0.40961960346040815,
+            "f1": 0.43734393989614406
+          },
+          "Baja": {
+            "precision": 0.6233623531400558,
+            "recall": 0.5196589627959414,
+            "f1": 0.5668062867463398
+          }
+        },
+        "matriz_confusion": [
+          [
+            25235,
+            6341,
+            1112
+          ],
+          [
+            10919,
+            9896,
+            3344
+          ],
+          [
+            1958,
+            4859,
+            7375
+          ]
+        ],
+        "regla": "argmax"
+      }
+    }
+  },
+  "validacion_cruzada": {
+    "Regresión logística": {
+      "f1_macro": {
+        "media": 0.5610846124504792,
+        "desv": 0.0019440114207419552
+      },
+      "roc_auc_ovr_macro": {
+        "media": 0.7568889618950904,
+        "desv": 0.0010680561466630063
+      }
+    },
+    "LightGBM": {
+      "f1_macro": {
+        "media": 0.5723147963691024,
+        "desv": 0.0017097871424941369
+      },
+      "roc_auc_ovr_macro": {
+        "media": 0.7666540515386451,
+        "desv": 0.000728543613118731
+      }
+    }
+  },
+  "onnx_diferencia_maxima": {
+    "Regresión logística": 1.652009203878535e-07,
+    "LightGBM": 4.181972417249824e-07
+  },
+  "elegido": "LightGBM",
+  "clases": {
+    "0": "Alta",
+    "1": "Media",
+    "2": "Baja"
+  },
+  "reparto_clases_train": {
+    "Alta": 0.4601361932747972,
+    "Media": 0.3400819975013637,
+    "Baja": 0.1997818092238391
+  },
+  "filas": {
+    "entrenamiento": 227324,
+    "validacion": 56831,
+    "test": 71039
+  },
+  "entrenado_en": "2026-12-15T15:18:11+00:00",
+  "segundos": 94.9
+}

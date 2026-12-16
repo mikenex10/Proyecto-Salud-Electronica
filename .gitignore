@@ -1,0 +1,18 @@
+# Dependencias y cachés
+node_modules/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Datos preparados (179 MB): el preprocesado los regenera cuando hacen falta
+volumenes/preprocesado/datos_preparados.joblib
+volumenes/entrenamiento/datos_preparados.joblib
+
+# Varios
+*.zip
+.DS_Store
+.vscode/
+.idea/
+
+# Configuración local (usa .env.example como plantilla)
+.env

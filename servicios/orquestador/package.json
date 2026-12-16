@@ -1,0 +1,16 @@
+{
+  "name": "orquestador",
+  "version": "1.0.0",
+  "description": "Microservicio orquestador: coordina el pipeline y las predicciones entre microservicios",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongodb": "^7.10.0",
+    "swagger-ui-express": "^5.0.1"
+  }
+}

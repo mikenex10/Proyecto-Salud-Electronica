@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salud autopercibida - BRFSS 2025</title>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>¿Cómo percibe su salud?</h1>
+    <p>Predicción y explicabilidad de la salud autopercibida con datos del BRFSS 2025 (CDC)</p>
+  </div>
+  <nav>
+    <button data-vista="prediccion" class="activo">Predicción</button>
+    <button data-vista="modelo">Modelo</button>
+    <button data-vista="historial">Historial</button>
+    <button data-vista="arquitectura">Arquitectura</button>
+  </nav>
+</header>
+
+<main>
+  <section id="prediccion" class="vista activa">
+    <div class="rejilla">
+      <div class="tarjeta">
+        <h2>Datos de la persona</h2>
+        <p class="ayuda">Rellena el perfil y pulsa "Predecir". Los campos se generan a partir del esquema que publica el microservicio de preprocesado.</p>
+        <div class="botones" id="ejemplos"></div>
+        <form id="formulario"></form>
+        <div class="botones centrado">
+          <button class="prim" id="btn-predecir">Predecir</button>
+        </div>
+        <div id="error-pred"></div>
+      </div>
+      <div>
+        <div class="tarjeta" id="resultado"><div class="vacio">Aquí aparecerá la predicción.</div></div>
+      </div>
+    </div>
+    <dialog id="dlg-detalles" aria-label="Detalles de la predicción">
+      <div class="dlg-cabecera">
+        <div class="dlg-pestanas">
+          <button data-panel="explicacion">¿Por qué?</button>
+          <button data-panel="escenarios">¿Y si...?</button>
+          <button data-panel="tecnico">Detalles técnicos</button>
+        </div>
+        <button class="dlg-cerrar" aria-label="Cerrar">×</button>
+      </div>
+      <div class="dlg-cuerpo">
+        <div class="panel" id="explicacion"></div>
+        <div class="panel" id="escenarios"></div>
+        <div class="panel" id="tecnico"></div>
+      </div>
+    </dialog>
+  </section>
+
+  <section id="modelo" class="vista">
+    <div class="tarjeta"><div id="metricas" class="vacio">Cargando métricas...</div></div>
+    <div class="rejilla" style="margin-top:22px">
+      <div class="tarjeta" id="matriz-caja"></div>
+      <div class="tarjeta" id="global"><div class="vacio">Calculando la importancia global con SHAP...</div></div>
+    </div>
+  </section>
+
+  <section id="historial" class="vista">
+    <div class="tarjeta" id="historial-caja"><div class="vacio">Cargando historial...</div></div>
+  </section>
+
+  <section id="arquitectura" class="vista">
+    <div class="tarjeta">
+      <h2>Arquitectura de microservicios</h2>
+      <p class="ayuda">Cada servicio es un contenedor Docker con su propia API y su propio almacenamiento: no comparten carpetas, solo se comunican por HTTP. El navegador habla únicamente con la Web, que reenvía todo al Orquestador.</p>
+      <div class="arq" id="servicios"></div>
+      <div id="sync"></div>
+      <div class="flujo-texto">
+        <b>Predicción de una persona:</b> navegador → <b>Web</b> (BFF) → <b>Orquestador</b> → <b>Preprocesado</b> (transforma los datos) → <b>Inferencia</b> y <b>Explicabilidad</b> en paralelo → <b>MongoDB</b> (historial) → respuesta<br>
+        <b>Exportación del modelo:</b> <b>Entrenamiento</b> crea el modelo y lo exporta → <b>Inferencia</b> descarga el <code>.onnx</code> y lo ejecuta en Node.js con ONNX Runtime; <b>Explicabilidad</b> descarga el modelo original para SHAP
+      </div>
+    </div>
+    <div class="tarjeta" style="margin-top:22px">
+      <h2>Pipeline de entrenamiento (lo coordina el Orquestador)</h2>
+      <div class="botones" style="margin-top:0">
+        <button class="sec" id="btn-reentrenar">Ejecutar el pipeline completo</button>
+        <span class="ayuda" id="estado-reentreno"></span>
+      </div>
+      <ul class="pasos" id="pasos"></ul>
+    </div>
+  </section>
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>

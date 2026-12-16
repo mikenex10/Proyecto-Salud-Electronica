@@ -1,0 +1,675 @@
+{
+  "modelo": "LightGBM",
+  "muestra": 2000,
+  "version_modelo": "2026-12-15T15:18:11+00:00",
+  "por_clase": {
+    "Alta": [
+      {
+        "variable": "dificultad_caminar",
+        "etiqueta": "Dificultad para caminar o subir escaleras",
+        "importancia": 0.2425
+      },
+      {
+        "variable": "actividad_fisica",
+        "etiqueta": "Actividad física en el último mes",
+        "importancia": 0.1305
+      },
+      {
+        "variable": "imc",
+        "etiqueta": "Índice de masa corporal (IMC)",
+        "importancia": 0.1233
+      },
+      {
+        "variable": "diabetes",
+        "etiqueta": "Diabetes",
+        "importancia": 0.1209
+      },
+      {
+        "variable": "artritis",
+        "etiqueta": "Artritis",
+        "importancia": 0.1209
+      },
+      {
+        "variable": "hipertension",
+        "etiqueta": "Hipertensión",
+        "importancia": 0.1134
+      },
+      {
+        "variable": "ingresos",
+        "etiqueta": "Ingresos del hogar ($/año)",
+        "importancia": 0.1018
+      },
+      {
+        "variable": "empleo",
+        "etiqueta": "Situación laboral",
+        "importancia": 0.0973
+      },
+      {
+        "variable": "depresion",
+        "etiqueta": "Depresión",
+        "importancia": 0.0919
+      },
+      {
+        "variable": "educacion",
+        "etiqueta": "Estudios",
+        "importancia": 0.0865
+      },
+      {
+        "variable": "horas_sueno",
+        "etiqueta": "Horas de sueño al día",
+        "importancia": 0.0716
+      },
+      {
+        "variable": "edad",
+        "etiqueta": "Edad",
+        "importancia": 0.0641
+      },
+      {
+        "variable": "epoc",
+        "etiqueta": "EPOC",
+        "importancia": 0.0621
+      },
+      {
+        "variable": "no_medico_coste",
+        "etiqueta": "No fue al médico por el coste (último año)",
+        "importancia": 0.0579
+      },
+      {
+        "variable": "raza",
+        "etiqueta": "Raza / etnia",
+        "importancia": 0.0575
+      },
+      {
+        "variable": "colesterol_alto",
+        "etiqueta": "Colesterol alto",
+        "importancia": 0.0521
+      },
+      {
+        "variable": "bebidas_semana",
+        "etiqueta": "Bebidas alcohólicas por semana",
+        "importancia": 0.0518
+      },
+      {
+        "variable": "fumador",
+        "etiqueta": "Tabaco",
+        "importancia": 0.0513
+      },
+      {
+        "variable": "cardiopatia",
+        "etiqueta": "Cardiopatía coronaria",
+        "importancia": 0.0485
+      },
+      {
+        "variable": "asma",
+        "etiqueta": "Asma",
+        "importancia": 0.0406
+      },
+      {
+        "variable": "mujer",
+        "etiqueta": "Sexo",
+        "importancia": 0.0397
+      },
+      {
+        "variable": "vivienda",
+        "etiqueta": "Vivienda",
+        "importancia": 0.0386
+      },
+      {
+        "variable": "enf_renal",
+        "etiqueta": "Enfermedad renal",
+        "importancia": 0.0373
+      },
+      {
+        "variable": "verdura_dia",
+        "etiqueta": "Raciones de verdura al día",
+        "importancia": 0.0357
+      },
+      {
+        "variable": "estado_civil",
+        "etiqueta": "Estado civil",
+        "importancia": 0.0247
+      },
+      {
+        "variable": "infarto",
+        "etiqueta": "Infarto",
+        "importancia": 0.0245
+      },
+      {
+        "variable": "fruta_dia",
+        "etiqueta": "Raciones de fruta al día",
+        "importancia": 0.0208
+      },
+      {
+        "variable": "ictus",
+        "etiqueta": "Ictus",
+        "importancia": 0.0202
+      },
+      {
+        "variable": "tiene_medico",
+        "etiqueta": "Tiene médico habitual",
+        "importancia": 0.0065
+      },
+      {
+        "variable": "ultimo_chequeo",
+        "etiqueta": "Último chequeo médico",
+        "importancia": 0.0057
+      },
+      {
+        "variable": "vapea_actualmente",
+        "etiqueta": "Usa cigarrillo electrónico",
+        "importancia": 0.0031
+      },
+      {
+        "variable": "atracones_alcohol",
+        "etiqueta": "Atracones de alcohol (5+ bebidas seguidas)",
+        "importancia": 0.0015
+      },
+      {
+        "variable": "tiene_seguro",
+        "etiqueta": "Tiene seguro médico",
+        "importancia": 0.0009
+      }
+    ],
+    "Media": [
+      {
+        "variable": "imc",
+        "etiqueta": "Índice de masa corporal (IMC)",
+        "importancia": 0.1005
+      },
+      {
+        "variable": "ingresos",
+        "etiqueta": "Ingresos del hogar ($/año)",
+        "importancia": 0.0554
+      },
+      {
+        "variable": "empleo",
+        "etiqueta": "Situación laboral",
+        "importancia": 0.0428
+      },
+      {
+        "variable": "hipertension",
+        "etiqueta": "Hipertensión",
+        "importancia": 0.0419
+      },
+      {
+        "variable": "educacion",
+        "etiqueta": "Estudios",
+        "importancia": 0.0333
+      },
+      {
+        "variable": "verdura_dia",
+        "etiqueta": "Raciones de verdura al día",
+        "importancia": 0.0309
+      },
+      {
+        "variable": "raza",
+        "etiqueta": "Raza / etnia",
+        "importancia": 0.0304
+      },
+      {
+        "variable": "dificultad_caminar",
+        "etiqueta": "Dificultad para caminar o subir escaleras",
+        "importancia": 0.0278
+      },
+      {
+        "variable": "edad",
+        "etiqueta": "Edad",
+        "importancia": 0.0261
+      },
+      {
+        "variable": "colesterol_alto",
+        "etiqueta": "Colesterol alto",
+        "importancia": 0.0239
+      },
+      {
+        "variable": "artritis",
+        "etiqueta": "Artritis",
+        "importancia": 0.0215
+      },
+      {
+        "variable": "fruta_dia",
+        "etiqueta": "Raciones de fruta al día",
+        "importancia": 0.0211
+      },
+      {
+        "variable": "horas_sueno",
+        "etiqueta": "Horas de sueño al día",
+        "importancia": 0.0194
+      },
+      {
+        "variable": "fumador",
+        "etiqueta": "Tabaco",
+        "importancia": 0.0189
+      },
+      {
+        "variable": "actividad_fisica",
+        "etiqueta": "Actividad física en el último mes",
+        "importancia": 0.0129
+      },
+      {
+        "variable": "depresion",
+        "etiqueta": "Depresión",
+        "importancia": 0.012
+      },
+      {
+        "variable": "bebidas_semana",
+        "etiqueta": "Bebidas alcohólicas por semana",
+        "importancia": 0.0117
+      },
+      {
+        "variable": "estado_civil",
+        "etiqueta": "Estado civil",
+        "importancia": 0.0102
+      },
+      {
+        "variable": "diabetes",
+        "etiqueta": "Diabetes",
+        "importancia": 0.0091
+      },
+      {
+        "variable": "ultimo_chequeo",
+        "etiqueta": "Último chequeo médico",
+        "importancia": 0.0071
+      },
+      {
+        "variable": "vivienda",
+        "etiqueta": "Vivienda",
+        "importancia": 0.0067
+      },
+      {
+        "variable": "mujer",
+        "etiqueta": "Sexo",
+        "importancia": 0.006
+      },
+      {
+        "variable": "no_medico_coste",
+        "etiqueta": "No fue al médico por el coste (último año)",
+        "importancia": 0.0048
+      },
+      {
+        "variable": "tiene_medico",
+        "etiqueta": "Tiene médico habitual",
+        "importancia": 0.0043
+      },
+      {
+        "variable": "asma",
+        "etiqueta": "Asma",
+        "importancia": 0.0042
+      },
+      {
+        "variable": "cardiopatia",
+        "etiqueta": "Cardiopatía coronaria",
+        "importancia": 0.0042
+      },
+      {
+        "variable": "epoc",
+        "etiqueta": "EPOC",
+        "importancia": 0.0038
+      },
+      {
+        "variable": "vapea_actualmente",
+        "etiqueta": "Usa cigarrillo electrónico",
+        "importancia": 0.0037
+      },
+      {
+        "variable": "enf_renal",
+        "etiqueta": "Enfermedad renal",
+        "importancia": 0.0033
+      },
+      {
+        "variable": "infarto",
+        "etiqueta": "Infarto",
+        "importancia": 0.003
+      },
+      {
+        "variable": "atracones_alcohol",
+        "etiqueta": "Atracones de alcohol (5+ bebidas seguidas)",
+        "importancia": 0.0021
+      },
+      {
+        "variable": "ictus",
+        "etiqueta": "Ictus",
+        "importancia": 0.0008
+      },
+      {
+        "variable": "tiene_seguro",
+        "etiqueta": "Tiene seguro médico",
+        "importancia": 0.0007
+      }
+    ],
+    "Baja": [
+      {
+        "variable": "dificultad_caminar",
+        "etiqueta": "Dificultad para caminar o subir escaleras",
+        "importancia": 0.3044
+      },
+      {
+        "variable": "ingresos",
+        "etiqueta": "Ingresos del hogar ($/año)",
+        "importancia": 0.2082
+      },
+      {
+        "variable": "actividad_fisica",
+        "etiqueta": "Actividad física en el último mes",
+        "importancia": 0.1681
+      },
+      {
+        "variable": "artritis",
+        "etiqueta": "Artritis",
+        "importancia": 0.1456
+      },
+      {
+        "variable": "empleo",
+        "etiqueta": "Situación laboral",
+        "importancia": 0.1413
+      },
+      {
+        "variable": "depresion",
+        "etiqueta": "Depresión",
+        "importancia": 0.1357
+      },
+      {
+        "variable": "horas_sueno",
+        "etiqueta": "Horas de sueño al día",
+        "importancia": 0.1265
+      },
+      {
+        "variable": "bebidas_semana",
+        "etiqueta": "Bebidas alcohólicas por semana",
+        "importancia": 0.1204
+      },
+      {
+        "variable": "imc",
+        "etiqueta": "Índice de masa corporal (IMC)",
+        "importancia": 0.119
+      },
+      {
+        "variable": "diabetes",
+        "etiqueta": "Diabetes",
+        "importancia": 0.1074
+      },
+      {
+        "variable": "educacion",
+        "etiqueta": "Estudios",
+        "importancia": 0.1073
+      },
+      {
+        "variable": "hipertension",
+        "etiqueta": "Hipertensión",
+        "importancia": 0.0975
+      },
+      {
+        "variable": "mujer",
+        "etiqueta": "Sexo",
+        "importancia": 0.0956
+      },
+      {
+        "variable": "no_medico_coste",
+        "etiqueta": "No fue al médico por el coste (último año)",
+        "importancia": 0.0827
+      },
+      {
+        "variable": "raza",
+        "etiqueta": "Raza / etnia",
+        "importancia": 0.0763
+      },
+      {
+        "variable": "epoc",
+        "etiqueta": "EPOC",
+        "importancia": 0.0703
+      },
+      {
+        "variable": "edad",
+        "etiqueta": "Edad",
+        "importancia": 0.0597
+      },
+      {
+        "variable": "enf_renal",
+        "etiqueta": "Enfermedad renal",
+        "importancia": 0.0495
+      },
+      {
+        "variable": "fumador",
+        "etiqueta": "Tabaco",
+        "importancia": 0.048
+      },
+      {
+        "variable": "cardiopatia",
+        "etiqueta": "Cardiopatía coronaria",
+        "importancia": 0.0479
+      },
+      {
+        "variable": "vivienda",
+        "etiqueta": "Vivienda",
+        "importancia": 0.0471
+      },
+      {
+        "variable": "asma",
+        "etiqueta": "Asma",
+        "importancia": 0.0457
+      },
+      {
+        "variable": "colesterol_alto",
+        "etiqueta": "Colesterol alto",
+        "importancia": 0.0348
+      },
+      {
+        "variable": "infarto",
+        "etiqueta": "Infarto",
+        "importancia": 0.0334
+      },
+      {
+        "variable": "verdura_dia",
+        "etiqueta": "Raciones de verdura al día",
+        "importancia": 0.0312
+      },
+      {
+        "variable": "ictus",
+        "etiqueta": "Ictus",
+        "importancia": 0.0309
+      },
+      {
+        "variable": "estado_civil",
+        "etiqueta": "Estado civil",
+        "importancia": 0.028
+      },
+      {
+        "variable": "fruta_dia",
+        "etiqueta": "Raciones de fruta al día",
+        "importancia": 0.0257
+      },
+      {
+        "variable": "ultimo_chequeo",
+        "etiqueta": "Último chequeo médico",
+        "importancia": 0.0127
+      },
+      {
+        "variable": "tiene_medico",
+        "etiqueta": "Tiene médico habitual",
+        "importancia": 0.0034
+      },
+      {
+        "variable": "vapea_actualmente",
+        "etiqueta": "Usa cigarrillo electrónico",
+        "importancia": 0.002
+      },
+      {
+        "variable": "tiene_seguro",
+        "etiqueta": "Tiene seguro médico",
+        "importancia": 0.0015
+      },
+      {
+        "variable": "atracones_alcohol",
+        "etiqueta": "Atracones de alcohol (5+ bebidas seguidas)",
+        "importancia": 0.0008
+      }
+    ]
+  },
+  "total": [
+    {
+      "variable": "dificultad_caminar",
+      "etiqueta": "Dificultad para caminar o subir escaleras",
+      "importancia": 0.5747
+    },
+    {
+      "variable": "ingresos",
+      "etiqueta": "Ingresos del hogar ($/año)",
+      "importancia": 0.3654
+    },
+    {
+      "variable": "imc",
+      "etiqueta": "Índice de masa corporal (IMC)",
+      "importancia": 0.3427
+    },
+    {
+      "variable": "actividad_fisica",
+      "etiqueta": "Actividad física en el último mes",
+      "importancia": 0.3116
+    },
+    {
+      "variable": "artritis",
+      "etiqueta": "Artritis",
+      "importancia": 0.288
+    },
+    {
+      "variable": "empleo",
+      "etiqueta": "Situación laboral",
+      "importancia": 0.2814
+    },
+    {
+      "variable": "hipertension",
+      "etiqueta": "Hipertensión",
+      "importancia": 0.2528
+    },
+    {
+      "variable": "depresion",
+      "etiqueta": "Depresión",
+      "importancia": 0.2397
+    },
+    {
+      "variable": "diabetes",
+      "etiqueta": "Diabetes",
+      "importancia": 0.2375
+    },
+    {
+      "variable": "educacion",
+      "etiqueta": "Estudios",
+      "importancia": 0.227
+    },
+    {
+      "variable": "horas_sueno",
+      "etiqueta": "Horas de sueño al día",
+      "importancia": 0.2176
+    },
+    {
+      "variable": "bebidas_semana",
+      "etiqueta": "Bebidas alcohólicas por semana",
+      "importancia": 0.1839
+    },
+    {
+      "variable": "raza",
+      "etiqueta": "Raza / etnia",
+      "importancia": 0.1642
+    },
+    {
+      "variable": "edad",
+      "etiqueta": "Edad",
+      "importancia": 0.1498
+    },
+    {
+      "variable": "no_medico_coste",
+      "etiqueta": "No fue al médico por el coste (último año)",
+      "importancia": 0.1454
+    },
+    {
+      "variable": "mujer",
+      "etiqueta": "Sexo",
+      "importancia": 0.1413
+    },
+    {
+      "variable": "epoc",
+      "etiqueta": "EPOC",
+      "importancia": 0.1363
+    },
+    {
+      "variable": "fumador",
+      "etiqueta": "Tabaco",
+      "importancia": 0.1183
+    },
+    {
+      "variable": "colesterol_alto",
+      "etiqueta": "Colesterol alto",
+      "importancia": 0.1109
+    },
+    {
+      "variable": "cardiopatia",
+      "etiqueta": "Cardiopatía coronaria",
+      "importancia": 0.1006
+    },
+    {
+      "variable": "verdura_dia",
+      "etiqueta": "Raciones de verdura al día",
+      "importancia": 0.0979
+    },
+    {
+      "variable": "vivienda",
+      "etiqueta": "Vivienda",
+      "importancia": 0.0924
+    },
+    {
+      "variable": "asma",
+      "etiqueta": "Asma",
+      "importancia": 0.0905
+    },
+    {
+      "variable": "enf_renal",
+      "etiqueta": "Enfermedad renal",
+      "importancia": 0.0901
+    },
+    {
+      "variable": "fruta_dia",
+      "etiqueta": "Raciones de fruta al día",
+      "importancia": 0.0677
+    },
+    {
+      "variable": "estado_civil",
+      "etiqueta": "Estado civil",
+      "importancia": 0.0629
+    },
+    {
+      "variable": "infarto",
+      "etiqueta": "Infarto",
+      "importancia": 0.0609
+    },
+    {
+      "variable": "ictus",
+      "etiqueta": "Ictus",
+      "importancia": 0.0519
+    },
+    {
+      "variable": "ultimo_chequeo",
+      "etiqueta": "Último chequeo médico",
+      "importancia": 0.0255
+    },
+    {
+      "variable": "tiene_medico",
+      "etiqueta": "Tiene médico habitual",
+      "importancia": 0.0143
+    },
+    {
+      "variable": "vapea_actualmente",
+      "etiqueta": "Usa cigarrillo electrónico",
+      "importancia": 0.0088
+    },
+    {
+      "variable": "atracones_alcohol",
+      "etiqueta": "Atracones de alcohol (5+ bebidas seguidas)",
+      "importancia": 0.0044
+    },
+    {
+      "variable": "tiene_seguro",
+      "etiqueta": "Tiene seguro médico",
+      "importancia": 0.0031
+    }
+  ]
+}
