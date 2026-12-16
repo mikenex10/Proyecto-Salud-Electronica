@@ -11,7 +11,7 @@ COPY servicios/explicabilidad/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY comun/ comun/
-COPY servicios/explicabilidad/app.py .
+COPY servicios/explicabilidad/*.py ./
 
 ENV PYTHONPATH=/app ALMACEN_DIR=/almacen
 EXPOSE 8000

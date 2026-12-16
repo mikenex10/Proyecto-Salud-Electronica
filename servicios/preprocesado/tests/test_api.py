@@ -13,10 +13,12 @@ def cliente(tmp_path_factory):
     mp = pytest.MonkeyPatch()
     mp.setenv("ALMACEN_DIR", str(almacen))
     mp.setenv("DATOS_DIR", "datos")
+    # Se recargan para que lean el almacén temporal
     import comun.util
-    importlib.reload(comun.util)
+    import preprocesador
     import servicios.preprocesado.app as app_mod
-    importlib.reload(app_mod)
+    for modulo in (comun.util, preprocesador, app_mod):
+        importlib.reload(modulo)
     yield TestClient(app_mod.app)
     mp.undo()
 

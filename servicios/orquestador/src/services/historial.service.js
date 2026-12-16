@@ -1,6 +1,6 @@
 // Historial de predicciones en MongoDB. Si la base de datos no está, se predice igual pero sin guardar.
 const { MongoClient, ObjectId } = require("mongodb");
-const { error } = require("./clientes.service");
+const { error } = require("../utils/errores");
 
 const MONGO_URI = process.env.MONGO_URI || "";
 let cliente = null;

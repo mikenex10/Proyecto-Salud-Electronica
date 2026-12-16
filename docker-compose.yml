@@ -20,6 +20,7 @@ services:
   web:
     build:
       context: ./servicios/web
+      dockerfile: Dockerfile
     container_name: web
     environment:
       - PORT=8000
@@ -40,6 +41,7 @@ services:
   orquestador:
     build:
       context: ./servicios/orquestador
+      dockerfile: Dockerfile
     container_name: orquestador
     environment:
       - PORT=8000
@@ -111,6 +113,7 @@ services:
   inferencia:
     build:
       context: ./servicios/inferencia
+      dockerfile: Dockerfile
     container_name: inferencia
     environment:
       - PORT=8000

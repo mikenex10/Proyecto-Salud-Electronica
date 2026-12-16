@@ -172,22 +172,33 @@ En GitHub, `.github/workflows/ci.yml` ejecuta todos los tests y construye las im
 ```
 .
 ├── docker-compose.yml
-├── .github/workflows/ci.yml     integración continua (tests + construcción de imágenes)
-├── pytest.ini                   configuración de los tests de Python
-├── comun/                       esquema de variables y utilidades (lo copian los servicios en Python)
-├── datos/                       extracto en bruto del BRFSS 2025 (42 columnas, códigos originales del CDC)
+├── .github/workflows/ci.yml        integración continua (tests + construcción de imágenes)
+├── pytest.ini                      configuración de los tests de Python
+├── comun/                          esquema de variables y utilidades (lo copian los servicios en Python)
+├── datos/                          extracto en bruto del BRFSS 2025 (códigos originales del CDC)
 ├── servicios/
-│   ├── web/                     Node.js  (server.js, src/, public/index.html)
-│   ├── orquestador/             Node.js  (server.js, src/routes, src/controllers, src/services)
-│   ├── inferencia/              Node.js  (server.js, src/routes, src/controllers, src/services)
-│   ├── preprocesado/            Python   (app.py, requirements.txt)
-│   ├── entrenamiento/           Python
-│   └── explicabilidad/          Python
-└── volumenes/                   almacenamiento propio de cada servicio (modelos ya entrenados)
+│   ├── web/
+│   │   ├── server.js               arranca el servidor
+│   │   ├── src/                    app.js, routes/, controllers/ (BFF hacia el orquestador)
+│   │   └── public/                 index.html, css/ y js/ (un módulo por pestaña)
+│   ├── orquestador/
+│   │   ├── server.js               arranca el servidor y sincroniza el modelo
+│   │   └── src/
+│   │       ├── routes/             prediccion, historial, modelo, sistema
+│   │       ├── controllers/        uno por grupo de rutas
+│   │       ├── services/           prediccion, escenarios, pipeline, estado, historial, clientes
+│   │       └── utils/errores.js
+│   ├── inferencia/                 server.js, src/routes, src/controllers, src/services
+│   ├── preprocesado/               app.py (API) + preprocesador.py
+│   ├── entrenamiento/              app.py (API) + entrenador.py, modelos.py, exportacion_onnx.py
+│   └── explicabilidad/             app.py (API) + explicador.py
+└── volumenes/                      almacenamiento propio de cada servicio (modelos ya entrenados)
 ```
 
 Los servicios en Node.js siguen la estructura de la práctica de refactorización: **rutas** (qué URL),
-**controladores** (HTTP ↔ lógica) y **servicios** (la lógica, sin conocer Express).
+**controladores** (HTTP ↔ lógica) y **servicios** (la lógica, sin conocer Express), con `app.js` separado
+de `server.js`. En los servicios de Python se sigue la misma idea: `app.py` solo define los endpoints y
+la lógica (modelos, SHAP, ficheros) está en módulos aparte.
 
 ---
 

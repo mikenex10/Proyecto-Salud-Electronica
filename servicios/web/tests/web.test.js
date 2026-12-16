@@ -11,7 +11,7 @@ after(() => servidor.close());
 test("GET /salud", async () => assert.equal((await fetch(`${URL}/salud`)).status, 200));
 
 test("sirve la interfaz con su CSS y su JS", async () => {
-    for (const ruta of ["/", "/css/estilos.css", "/js/app.js"]) assert.equal((await fetch(URL + ruta)).status, 200, ruta);
+    for (const ruta of ["/", "/css/estilos.css", "/js/main.js", "/js/prediccion.js"]) assert.equal((await fetch(URL + ruta)).status, 200, ruta);
 });
 
 test("si el orquestador no responde, /api devuelve un error 5xx (no se cuelga)", async () => {
