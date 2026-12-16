@@ -1,6 +1,5 @@
 // Pipeline de entrenamiento: preprocesado -> entrenamiento -> exportar el modelo -> SHAP global
-const { llamar } = require("./clientes.service");
-const { error } = require("../utils/errores");
+const { llamar } = require("../clients/microservicios.client");
 
 const PASOS = [
     { id: "preprocesado", titulo: "Preprocesado: limpiar los datos del CDC y ajustar imputación y codificación",
@@ -17,8 +16,18 @@ const PASOS = [
 
 const pipeline = { en_marcha: false, inicio: null, fin: null, error: null, pasos: [] };
 
+// Solo puede haber un pipeline a la vez
+function comprobarQueNoHayOtro() {
+    if (pipeline.en_marcha) {
+        const error = new Error("Ya hay un pipeline en marcha.");
+        error.status = 409;
+        throw error;
+    }
+}
+
+// Ejecutar los pasos uno detrás de otro, apuntando el estado de cada uno
 async function ejecutarPasos(pasos) {
-    if (pipeline.en_marcha) throw error("Ya hay un pipeline en marcha.", 409);
+    comprobarQueNoHayOtro();
     Object.assign(pipeline, {
         en_marcha: true, inicio: new Date().toISOString(), fin: null, error: null,
         pasos: pasos.map((p) => ({ id: p.id, titulo: p.titulo, estado: "pendiente" })),
@@ -44,12 +53,14 @@ async function ejecutarPasos(pasos) {
     }
 }
 
+// Lanzar el pipeline completo en segundo plano
 function lanzar() {
-    if (pipeline.en_marcha) throw error("Ya hay un pipeline en marcha.", 409);
+    comprobarQueNoHayOtro();
     ejecutarPasos(PASOS);   // sin await: sigue en segundo plano
     return { lanzado: true, pasos: PASOS.map((p) => p.titulo) };
 }
 
+// Consultar el progreso
 function progreso() {
     return pipeline;
 }

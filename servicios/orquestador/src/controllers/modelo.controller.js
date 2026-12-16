@@ -1,10 +1,13 @@
-const { llamar } = require("../services/clientes.service");
-const { manejar } = require("../utils/errores");
+const { llamar } = require("../clients/microservicios.client");
 
-// Métricas del último entrenamiento
-const metricas = manejar(() => llamar("entrenamiento", "/metricas"));
+// Consultar las métricas del último entrenamiento
+async function metricas(req, res) {
+    res.json(await llamar("entrenamiento", "/metricas"));
+}
 
-// Importancia global SHAP (si hay que recalcularla puede tardar)
-const global = manejar(() => llamar("explicabilidad", "/global", { timeoutMs: 30 * 60000 }));
+// Consultar la importancia global SHAP (si hay que recalcularla puede tardar)
+async function global(req, res) {
+    res.json(await llamar("explicabilidad", "/global", { timeoutMs: 30 * 60000 }));
+}
 
 module.exports = { metricas, global };

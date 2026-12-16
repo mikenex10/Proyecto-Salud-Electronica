@@ -1,26 +1,33 @@
 const prediccionService = require("../services/prediccion.service");
 const escenariosService = require("../services/escenarios.service");
-const { llamar } = require("../services/clientes.service");
-const { error, manejar } = require("../utils/errores");
+const { llamar } = require("../clients/microservicios.client");
 
-// Comprueba que el cuerpo trae una persona
+// Comprobar que el cuerpo de la petición trae una persona
 function leerPersona(req) {
     const { persona, modelo } = req.body || {};
-    if (!persona || typeof persona !== "object") throw error('Falta "persona" en el cuerpo de la petición.', 400);
+    if (!persona || typeof persona !== "object") {
+        const error = new Error('Falta "persona" en el cuerpo de la petición.');
+        error.status = 400;
+        throw error;
+    }
     return { persona, modelo };
 }
 
-// Las variables del formulario las publica el preprocesado
-const esquema = manejar(() => llamar("preprocesado", "/esquema"));
+// Consultar las variables del formulario (las publica el preprocesado)
+async function esquema(req, res) {
+    res.json(await llamar("preprocesado", "/esquema"));
+}
 
-const predecir = manejar((req) => {
+// Procesar una petición de predicción
+async function predecir(req, res) {
     const { persona, modelo } = leerPersona(req);
-    return prediccionService.predecir(persona, modelo);
-});
+    res.json(await prediccionService.predecir(persona, modelo));
+}
 
-const escenarios = manejar((req) => {
+// Simulador "¿y si...?"
+async function escenarios(req, res) {
     const { persona, modelo } = leerPersona(req);
-    return escenariosService.simular(persona, modelo);
-});
+    res.json(await escenariosService.simular(persona, modelo));
+}
 
 module.exports = { esquema, predecir, escenarios };

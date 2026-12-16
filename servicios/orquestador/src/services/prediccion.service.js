@@ -1,4 +1,4 @@
-const { llamar } = require("./clientes.service");
+const { llamar } = require("../clients/microservicios.client");
 const historial = require("./historial.service");
 
 // Apunta en la traza qué servicio se llamó, cuándo empezó y acabó, y si falló

@@ -1,8 +1,15 @@
 const historialService = require("../services/historial.service");
-const { manejar } = require("../utils/errores");
 
-const listar = manejar((req) => historialService.listar(Number(req.query.limite) || 20, Number(req.query.pagina) || 1));
+// Listar el historial de predicciones (?limite=20&pagina=1)
+async function listar(req, res) {
+    const limite = Number(req.query.limite) || 20;
+    const pagina = Number(req.query.pagina) || 1;
+    res.json(await historialService.listar(limite, pagina));
+}
 
-const borrar = manejar((req) => historialService.borrar(req.params.id));
+// Borrar una predicción del historial
+async function borrar(req, res) {
+    res.json(await historialService.borrar(req.params.id));
+}
 
 module.exports = { listar, borrar };

@@ -1,4 +1,4 @@
-const { llamar } = require("./clientes.service");
+const { llamar } = require("../clients/microservicios.client");
 const historial = require("./historial.service");
 
 const SERVICIOS = ["preprocesado", "entrenamiento", "inferencia", "explicabilidad"];

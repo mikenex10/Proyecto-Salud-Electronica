@@ -1,4 +1,4 @@
-const { llamar } = require("./clientes.service");
+const { llamar } = require("../clients/microservicios.client");
 
 // Simulador "¿y si...?": cambia un hábito cada vez y vuelve a predecir.
 // Son asociaciones que ha aprendido el modelo, no efectos causales.
@@ -22,6 +22,7 @@ const ESCENARIOS = [
       cambio: { fruta_dia: 2, verdura_dia: 3 } },
 ];
 
+// Calcular cómo cambiaría la predicción con cada escenario
 async function simular(persona, modelo) {
     const aplicables = ESCENARIOS.filter((e) => e.aplica(persona));
     const variantes = [{ id: "actual", titulo: "Situación actual", persona }];
