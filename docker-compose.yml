@@ -12,8 +12,7 @@
 # Healthchecks: Docker llama cada 15 s a /salud de cada servicio (a MongoDB le hace un ping).
 # El orquestador solo arranca cuando todos están sanos, y la web cuando lo está el orquestador.
 #
-# Puertos en el ordenador: 8000-8005 y 27018. Se pueden cambiar con un fichero .env
-# (PORT_WEB=..., PORT_ORQUESTADOR=..., etc.).
+# Puertos en el ordenador: 8000-8005 y 27018. Para cambiarlos: cp .env.example .env y editarlo.
 
 services:
 
