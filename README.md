@@ -1,6 +1,6 @@
 # Proyecto Salud Electrónica
 
-Predicción de la salud autopercibida con datos del BRFSS 2025 (CDC), con microservicios en Node.js y Python.
+Proyecto de Machine Learning basado en la predicción de la salud autopercibida con datos del BRFSS 2025 (CDC), con microservicios en Node.js y Python.
 
 ```bash
 docker compose up --build -d
