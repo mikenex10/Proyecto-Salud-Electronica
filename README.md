@@ -1,8 +1,6 @@
 # Proyecto Salud Electrónica
 
-Predicción de la salud autopercibida con datos del BRFSS 2025 (CDC), con microservicios en Node.js y Python.
-
-Miguel Cartagena Galiano
+Proyecto de Machine Learning basado en predecir la salud autopercibida con datos del BRFSS 2025 (CDC), con microservicios en Node.js y Python.
 
 ```bash
 docker compose up --build -d
